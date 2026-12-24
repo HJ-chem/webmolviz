@@ -58,7 +58,9 @@
   // 恢复后编号会重排，先清掉旧原文，再按新编号存一遍（同一个事务，中途关掉也不会丢）
   async function wipe() { const t = db.transaction(['text', 'state'], 'readwrite'), X = t.objectStore('text'), s = state(); X.clear(); for (const d of A.docs) X.put({ name: d.name, text: d.text }, d.id); t.objectStore('state').put(s, 'main'); await new Promise((ok, no) => { t.oncomplete = ok; t.onabort = () => no(t.error); }); stored = new Map(s.list.map(d => [d.id, d.rev])); last = JSON.stringify(s); }
   // 只让一个标签页负责保存，免得互相覆盖
-  const own = () => new Promise(ok => { if (!navigator.locks) return ok(true); const c = new AbortController(), t = setTimeout(() => c.abort(), 1200); navigator.locks.request('molviewer', { signal: c.signal }, () => { clearTimeout(t); ok(true); return new Promise(() => { }); }).catch(() => ok(false)); });
+  // 直接问“现在有没有人占着”，不靠计时判断：电脑慢时计时会先到，误以为有别的标签页。刷新时旧页面可能还没松手，所以多问几次
+  const tryOwn = () => new Promise(ok => navigator.locks.request('molviewer', { ifAvailable: true }, l => { ok(!!l); return l && new Promise(() => { }); }).catch(() => ok(true)));
+  const own = async () => { if (!navigator.locks) return true; for (let i = 0; i < 6; i++) { if (await tryOwn()) return true; await new Promise(r => setTimeout(r, 200)); } return false; };
 
   // ---------- 磁盘文件：Chrome 和 Edge 能拿到文件句柄，内容更新后自动刷新 ----------
   const live = new Map(); let n = 0, down = false; addEventListener('pointerdown', () => down = true, true); for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => down = false, true);
@@ -69,6 +71,7 @@
   }
 
   window.molWeb = {
+    get saved() { return stored.size; }, // 已自动保存的文件数
     pick: window.showOpenFilePicker && (async () => { let h; try { h = await showOpenFilePicker({ multiple: true }); } catch (e) { if (e.name !== 'AbortError') $('file').click(); return; } openHandles(h); }),
     drop: async dt => { const files = [...dt.files], hs = [...dt.items].filter(i => i.kind === 'file').map(i => i.getAsFileSystemHandle?.()); let h = []; try { h = await Promise.all(hs); } catch { } h.length && h.every(x => x?.kind === 'file') ? openHandles(h) : A.openFiles(files); },
     start: async (app, f) => {

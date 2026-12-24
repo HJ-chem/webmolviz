@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- Fixed: autosave could stay off when the page started slowly / 修复：页面启动较慢时，自动保存可能不工作
+
 ## 1.2.0
 
 First public version. 首个公开版本。
