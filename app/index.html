@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>WebMolViz</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>WebMolViz</h1>
+  <select id="doc" aria-label="已打开的文件"></select>
+  <button id="close" title="关闭当前文件" aria-label="关闭当前文件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button id="open" title="⌘O"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span>打开文件</span></button>
+  <button id="install" hidden>装成桌面应用</button>
+  <button id="quick" class="pri" title="存透明 PNG" aria-label="存透明 PNG"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M4 20h16"/></svg><span>存透明 PNG</span></button>
+  <button id="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></button>
+  <input id="file" type="file" multiple hidden>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="th-real" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient><radialGradient id="th-matte" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs></svg>
+<main>
+  <section id="view" aria-label="三维视图">
+    <canvas id="gl"></canvas><canvas id="ov"></canvas>
+    <p id="load">正在加载三维引擎…</p>
+    <div id="info"><b id="formula"></b><span id="meta"></span></div>
+    <div id="tools">
+      <button data-v="x" title="沿 x 轴看">X</button><button data-v="y" title="沿 y 轴看">Y</button><button data-v="z" title="沿 z 轴看">Z</button><i></i><button data-v="fit" title="适合窗口，快捷键 F" aria-label="居中"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><i></i><button id="undo" title="撤销，⌘Z" aria-label="撤销"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11h-3"/></svg></button>
+    </div>
+    <div id="dock"><div id="orbbar" hidden></div><div id="pick" hidden></div></div>
+    <div id="toast" role="status" hidden></div>
+    <div id="drop" hidden>松开鼠标，打开文件</div>
+  </section>
+  <aside>
+    <nav role="tablist"></nav>
+    <div id="p-style" class="pane"></div>
+    <div id="p-orb" class="pane" hidden></div>
+    <div id="p-anim" class="pane" hidden></div>
+    <div id="p-atoms" class="pane" hidden></div>
+    <div id="p-out" class="pane" hidden></div>
+  </aside>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/3dmol@2.4.2/build/3Dmol-min.js"></script>
+<script src="i18n.js"></script>
+<script src="elements.js"></script>
+<script src="samples.js"></script>
+<script src="parsers.js"></script>
+<script src="gridworker.js"></script>
+<script src="render.js"></script>
+<script src="chemcraft.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

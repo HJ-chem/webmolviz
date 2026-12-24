@@ -1,0 +1,3 @@
+/* 窗口标题栏已经有名字，页面里的标题和安装按钮不再重复 */
+.native h1,.native #install{display:none!important}
+.native body{-webkit-user-select:none;user-select:none}.native input,.native textarea{-webkit-user-select:text;user-select:text}

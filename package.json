@@ -1,0 +1,14 @@
+{
+  "name": "webmolviz",
+  "version": "1.2.0",
+  "private": true,
+  "description": "View molecular structures and orbitals in the browser",
+  "scripts": {
+    "build": "python3 web/build.py",
+    "test": "node tests/parsers.js && node tests/site.js",
+    "check": "python3 tools/check_public.py"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
